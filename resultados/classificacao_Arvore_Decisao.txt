@@ -1,0 +1,9 @@
+              precision    recall  f1-score   support
+
+     Derrota       0.36      0.26      0.30        35
+      Empate       0.14      0.23      0.17        26
+     Vitória       0.58      0.51      0.54        65
+
+    accuracy                           0.38       126
+   macro avg       0.36      0.33      0.34       126
+weighted avg       0.43      0.38      0.40       126

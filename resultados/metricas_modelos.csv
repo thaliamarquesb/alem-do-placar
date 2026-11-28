@@ -1,0 +1,4 @@
+﻿modelo,acuracia,precisao_macro,recall_macro,f1_macro,melhores_hiperparametros,temporadas_teste,n_treino,n_teste
+Arvore_Decisao,0.38095238095238093,0.35843700159489633,0.33186813186813185,0.3374707259953162,"{'modelo__criterion': 'gini', 'modelo__max_depth': None, 'modelo__min_samples_leaf': 2, 'modelo__min_samples_split': 5}","2021, 2022, 2023",330,126
+Random_Forest,0.5476190476190477,0.4387985546522131,0.43956043956043955,0.4207429450653501,"{'modelo__max_depth': 5, 'modelo__min_samples_leaf': 2, 'modelo__min_samples_split': 5, 'modelo__n_estimators': 200}","2021, 2022, 2023",330,126
+Baseline_Maioria,0.5158730158730159,0.17195767195767198,0.3333333333333333,0.22687609075043633,strategy=most_frequent,"2021, 2022, 2023",330,126
