@@ -253,7 +253,7 @@ with col_grafico:
         ax.tick_params(axis="x", rotation=0)
         fig.tight_layout()
 
-        st.pyplot(fig, use_container_width=True)
+        st.pyplot(fig, width="stretch")
         plt.close(fig)
     else:
         st.info("Não há partidas para os filtros selecionados.")
