@@ -178,18 +178,38 @@ def criar_base():
     base.to_csv(PROC / "flamengo_2012_2023.csv", index=False, encoding="utf-8-sig")
     return base, c_data, encontrados
 
+
 def salvar_inspecao(base, encontrados):
     linhas = []
     linhas.append("INSPEÇÃO DA BASE — ALÉM DO PLACAR")
     linhas.append(f"Partidas do Flamengo entre {ANO_INICIAL} e {ANO_FINAL}: {len(base)}")
     linhas.append(f"Colunas disponíveis: {len(base.columns)}")
-    linhas.append("\\nDistribuição dos resultados:")
+
+    linhas.append("\nDistribuição dos resultados:")
     linhas.append(base["resultado"].value_counts(dropna=False).to_string())
-    linhas.append("\\nValores ausentes por coluna:")
+
+    linhas.append("\nValores ausentes por coluna:")
     linhas.append(base.isna().sum().to_string())
-    linhas.append("\\nVariáveis estatísticas identificadas:")
+
+    linhas.append("\nVariáveis estatísticas identificadas:")
     linhas.extend(encontrados.keys())
-    (OUT / "relatorio_inspecao.txt").write_text("\\n".join(linhas), encoding="utf-8")
+
+    # Estatísticas descritivas das variáveis numéricas
+    colunas_numericas = [
+    coluna for coluna in base.columns
+    if coluna.startswith(("flamengo_", "adversario_", "diferenca_"))
+]
+
+    linhas.append("\nEstatísticas descritivas:")
+    linhas.append(
+        base[colunas_numericas].describe().round(2).to_string()
+    )
+
+    (OUT / "relatorio_inspecao.txt").write_text(
+        "\n".join(linhas),
+        encoding="utf-8"
+    )
+
 
 def gerar_graficos(base):
     sns.set_theme(style="whitegrid")
@@ -205,8 +225,8 @@ def gerar_graficos(base):
 
     plt.figure(figsize=(8, 5))
     sns.countplot(data=base, x="temporada", hue="resultado")
-    plt.title("Resultados por temporada")
-    plt.xlabel("Temporada")
+    plt.title("Resultados por ano-calendário")
+    plt.xlabel("Ano-calendário")
     plt.ylabel("Quantidade de partidas")
     plt.xticks(rotation=45)
     plt.tight_layout()
@@ -232,6 +252,32 @@ def gerar_graficos(base):
         plt.savefig(PLOTS / "04_matriz_correlacao.png", dpi=160)
         plt.close()
 
+            # Histograma da distribuição de chutes do Flamengo.
+    plt.figure(figsize=(8, 5))
+    sns.histplot(data=base, x="flamengo_chutes", bins=15, kde=True)
+    plt.title("Distribuição da quantidade de chutes do Flamengo")
+    plt.xlabel("Quantidade de chutes")
+    plt.ylabel("Frequência")
+    plt.tight_layout()
+    plt.savefig(PLOTS / "07_histograma_chutes.png", dpi=160)
+    plt.close()
+
+    # Gráfico de dispersão entre chutes e gols do Flamengo.
+    plt.figure(figsize=(8, 5))
+    sns.scatterplot(
+        data=base,
+        x="flamengo_chutes",
+        y="gols_flamengo",
+        hue="resultado",
+        alpha=0.7
+    )
+    plt.title("Relação entre chutes e gols do Flamengo")
+    plt.xlabel("Quantidade de chutes")
+    plt.ylabel("Gols marcados")
+    plt.tight_layout()
+    plt.savefig(PLOTS / "08_dispersao_chutes_gols.png", dpi=160)
+    plt.close()
+
     # Boxplots de variáveis de diferença por resultado.
     selecionadas = [c for c in ["diferenca_chutes", "diferenca_chutes_a_gol",
                                  "diferenca_posse_de_bola", "diferenca_escanteios"]
@@ -246,6 +292,29 @@ def gerar_graficos(base):
             plt.tight_layout()
             plt.savefig(PLOTS / f"{i:02d}_boxplot_{col}.png", dpi=160)
             plt.close()
+
+
+    # Figura 7 — Histograma da quantidade de chutes do Flamengo.
+    if "flamengo_chutes" in base.columns:
+        plt.figure(figsize=(8, 5))
+        sns.histplot(data=base, x="flamengo_chutes", bins=15, kde=True)
+        plt.title("Distribuição da quantidade de chutes do Flamengo")
+        plt.xlabel("Quantidade de chutes")
+        plt.ylabel("Frequência")
+        plt.tight_layout()
+        plt.savefig(PLOTS / "07_histograma_chutes_flamengo.png", dpi=160)
+        plt.close()
+
+    # Figura 8 — Relação entre chutes e gols do Flamengo.
+    if {"flamengo_chutes", "gols_flamengo"}.issubset(base.columns):
+        plt.figure(figsize=(8, 5))
+        sns.scatterplot(data=base, x="flamengo_chutes", y="gols_flamengo")
+        plt.title("Relação entre chutes e gols do Flamengo")
+        plt.xlabel("Quantidade de chutes")
+        plt.ylabel("Gols marcados")
+        plt.tight_layout()
+        plt.savefig(PLOTS / "08_relacao_chutes_gols.png", dpi=160)
+        plt.close()
 
 def treinar_modelos(base):
     # Exclui variáveis que revelam diretamente o placar/resultado e identificadores.
@@ -274,16 +343,16 @@ def treinar_modelos(base):
     dados = dados.sort_values("temporada")
     anos = sorted(dados["temporada"].dropna().unique())
     if len(anos) < 4:
-        raise ValueError("Poucas temporadas com dados para realizar uma divisão temporal confiável.")
+        raise ValueError("Poucos anos-calendário com dados para realizar uma divisão temporal confiável.")
 
-    # Últimas três temporadas como teste; anteriores como treino.
+    # Últimos três anos-calendário como teste; anteriores como treino.
     anos_teste = anos[-3:]
     treino = dados[~dados["temporada"].isin(anos_teste)].copy()
     teste = dados[dados["temporada"].isin(anos_teste)].copy()
 
     X_train, y_train = treino[features], treino["resultado"]
 
-    # Validação temporal: cada etapa valida em uma temporada posterior.
+    # Validação temporal: cada etapa valida em um ano-calendário posterior.
     divisoes_temporais = []
     temporadas_treino = sorted(treino["temporada"].unique())
 

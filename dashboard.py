@@ -132,7 +132,7 @@ st.sidebar.title("Filtros")
 temporadas = sorted(dados["temporada"].dropna().unique())
 
 temporada_selecionada = st.sidebar.slider(
-    "Período analisado",
+    "Período (ano-calendário)",
     min_value=int(min(temporadas)),
     max_value=int(max(temporadas)),
     value=(int(min(temporadas)), int(max(temporadas)))
@@ -180,7 +180,7 @@ with col_titulo:
             Análise de desempenho do Flamengo no Brasileirão
         </p>
         <small style="color:#999999;">
-            Temporadas de {temporada_selecionada[0]} a {temporada_selecionada[1]} | Projeto de Mineração de Dados
+            Anos-calendário de {temporada_selecionada[0]} a {temporada_selecionada[1]} | Projeto de Mineração de Dados
         </small>
     </div>
     """, unsafe_allow_html=True)
@@ -222,7 +222,7 @@ c6.metric("Acurácia Random Forest", f"{acuracia_rf:.2f}%")
 
 st.caption(
     "A acurácia do modelo corresponde ao teste nas temporadas "
-    "de 2021 a 2023 e não muda com os filtros."
+    "dos anos-calendário de 2021 a 2023 e não muda com os filtros."
 )
 
 st.divider()
