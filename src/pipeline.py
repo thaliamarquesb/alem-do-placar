@@ -293,29 +293,6 @@ def gerar_graficos(base):
             plt.savefig(PLOTS / f"{i:02d}_boxplot_{col}.png", dpi=160)
             plt.close()
 
-
-    # Figura 7 — Histograma da quantidade de chutes do Flamengo.
-    if "flamengo_chutes" in base.columns:
-        plt.figure(figsize=(8, 5))
-        sns.histplot(data=base, x="flamengo_chutes", bins=15, kde=True)
-        plt.title("Distribuição da quantidade de chutes do Flamengo")
-        plt.xlabel("Quantidade de chutes")
-        plt.ylabel("Frequência")
-        plt.tight_layout()
-        plt.savefig(PLOTS / "07_histograma_chutes_flamengo.png", dpi=160)
-        plt.close()
-
-    # Figura 8 — Relação entre chutes e gols do Flamengo.
-    if {"flamengo_chutes", "gols_flamengo"}.issubset(base.columns):
-        plt.figure(figsize=(8, 5))
-        sns.scatterplot(data=base, x="flamengo_chutes", y="gols_flamengo")
-        plt.title("Relação entre chutes e gols do Flamengo")
-        plt.xlabel("Quantidade de chutes")
-        plt.ylabel("Gols marcados")
-        plt.tight_layout()
-        plt.savefig(PLOTS / "08_relacao_chutes_gols.png", dpi=160)
-        plt.close()
-
 def treinar_modelos(base):
     # Exclui variáveis que revelam diretamente o placar/resultado e identificadores.
     proibidas = {

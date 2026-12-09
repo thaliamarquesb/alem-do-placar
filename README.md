@@ -37,9 +37,7 @@ O programa baixa os CSVs diretamente da fonte caso não estejam em `dados/origin
 ## Atenção metodológica
 As estatísticas de posse, chutes, passes etc. são coletadas durante/depois da partida. Portanto, o modelo deste projeto faz **classificação retrospectiva do resultado com estatísticas da partida**, e não previsão pré-jogo. Essa distinção deve aparecer no artigo.
 
-
-A divisão dos dados respeita a ordem cronológica das partidas, utilizando os anos-calendário anteriores para treinamento e os três últimos anos-calendário (2021 a 2023) para teste. Foram mantidas as 456 partidas selecionadas.
- Foram mantidas as 456 partidas selecionadas. As três variáveis relacionadas à precisão de passes foram excluídas dos modelos devido à quantidade elevada de valores ausentes, evitando a perda de partidas na análise.
+A divisão dos dados respeita a ordem cronológica das partidas, utilizando os anos-calendário anteriores para treinamento e os três últimos anos-calendário (2021 a 2023) para teste. Foram mantidas as 456 partidas selecionadas. As três variáveis relacionadas à precisão de passes foram excluídas dos modelos devido à quantidade elevada de valores ausentes, evitando a perda de partidas na análise.
 
 ## Saídas
 - `dados/processados/flamengo_2012_2023.csv`: base final por partida.
