@@ -47,4 +47,3 @@ A divisão dos dados respeita a ordem cronológica das partidas, utilizando os a
 - `graficos/*.png`: gráficos exploratórios e avaliação.
 - `resultados/importancia_variaveis.csv`: importância das variáveis da Random Forest.
 
-Os resultados devem ser gerados executando o código. Não copie números de exemplo nem invente resultados no artigo.
